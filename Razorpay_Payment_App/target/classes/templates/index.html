@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiru Academy - Course Enrollment</title>
+
+    <!-- Bootstrap CSS (for form/layout helpers) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/906/906334.png">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+        }
+
+        /* Scroll progress bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff4ec7, #6f42ff);
+            width: 0%;
+            z-index: 9999;
+            box-shadow: 0 0 8px rgba(111, 66, 255, 0.7);
+        }
+
+        /* Soft floating blobs */
+        .shape {
+            position: fixed;
+            width: 260px;
+            height: 260px;
+            background: rgba(255, 192, 220, 0.25);
+            border-radius: 50%;
+            filter: blur(55px);
+            animation: float 6s infinite ease-in-out alternate;
+            z-index: -1;
+        }
+
+        .shape.s1 { top: 5%; left: 5%; }
+        .shape.s2 { top: 20%; right: 8%; }
+        .shape.s3 { bottom: 10%; left: 12%; }
+        .shape.s4 { bottom: 18%; right: 16%; }
+
+        @keyframes float {
+            from { transform: translateY(0); }
+            to   { transform: translateY(-30px); }
+        }
+
+        /* Fixed Header */
+        .main-header {
+            width: 100%;
+            padding: 16px 40px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+            z-index: 50;
+            transition: 0.25s ease-in-out;
+        }
+
+        .brand-left {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff4ec7, #6f42ff);
+            -webkit-background-clip: text;
+            color: transparent;
+            transition: 0.25s ease-in-out;
+        }
+
+        .nav-links a {
+            margin-left: 22px;
+            text-decoration: none;
+            font-weight: 600;
+            color: #444;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #6f42ff;
+            text-shadow: 0 0 8px rgba(111, 66, 255, 0.3);
+        }
+
+        /* Navbar shrink/scroll styles */
+        .main-header.scrolled {
+            padding: 10px 40px;
+            background: rgba(245, 245, 245, 0.97);
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+        }
+
+        .main-header.scrolled .brand-left {
+            transform: scale(0.9);
+        }
+
+        .main-header.scrolled .nav-links a {
+            color: #222;
+        }
+
+        /* Active menu highlight */
+        .nav-links a.active {
+            color: #6f42ff !important;
+            text-shadow: 0 0 10px rgba(111, 66, 255, 0.7);
+            border-bottom: 2px solid #6f42ff;
+            padding-bottom: 4px;
+        }
+
+        /* Hide navbar when scrolling down */
+        .main-header.hide {
+            transform: translateY(-100%);
+            transition: 0.35s ease;
+        }
+
+        /* Generic Section Padding */
+        section {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding-top: 120px;
+            padding-bottom: 120px;
+            text-align: center;
+            color: #222;
+        }
+
+        .hero-section h1 {
+            font-size: 38px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6f42ff, #ff4ec7);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        #cursor {
+            display: inline-block;
+            margin-left: 2px;
+            font-weight: bold;
+            color: #6f42ff;
+        }
+
+        .hero-section p {
+            font-size: 18px;
+            margin-top: 10px;
+            color: #555;
+        }
+
+        .hero-btn {
+            margin-top: 22px;
+            background: linear-gradient(135deg, #4f8cff, #6f42ff);
+            padding: 14px 28px;
+            border-radius: 18px;
+            border: none;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 10px 28px rgba(79, 140, 255, 0.5);
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 42px rgba(111, 66, 255, 0.7);
+        }
+
+        /* About Section */
+        .about-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            color: #555;
+        }
+
+        .about-section h2 {
+            color: #222;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        /* Features Section */
+        .features-section {
+            display: flex;
+            justify-content: center;
+            gap: 26px;
+            margin: 40px auto;
+            flex-wrap: wrap;
+        }
+
+        .feature-box {
+            width: 160px;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            text-align: center;
+            border: 1px solid #f0f0f0;
+        }
+
+        .feature-box i {
+            font-size: 32px;
+        }
+
+        .feature-box:nth-child(1) i { color: #ff4ec7; } /* Pink */
+        .feature-box:nth-child(2) i { color: #4f8cff; } /* Blue */
+        .feature-box:nth-child(3) i { color: #28a745; } /* Green */
+        .feature-box:nth-child(4) i { color: #f2a300; } /* Yellow */
+
+        .feature-box h4 {
+            margin-top: 10px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .pricing-title {
+            color: #222;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        .pricing-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .pricing-card {
+            position: relative;
+            width: 260px;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border: 1px solid #e8e8e8;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 25px rgba(111, 66, 255, 0.4);
+        }
+
+        .pricing-card:nth-child(1) h3,
+        .pricing-card:nth-child(1) .price {
+            color: #4f8cff; /* Blue */
+        }
+
+        .pricing-card:nth-child(2) h3,
+        .pricing-card:nth-child(2) .price {
+            color: #ff4ec7; /* Pink */
+        }
+
+        .pricing-card:nth-child(3) h3,
+        .pricing-card:nth-child(3) .price {
+            color: #28a745; /* Green */
+        }
+
+        .price {
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .pricing-card ul {
+            padding: 0;
+            list-style: none;
+            color: #555;
+            margin-bottom: 16px;
+        }
+
+        .pricing-btn {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 14px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .pricing-card:nth-child(1) .pricing-btn {
+            background: linear-gradient(135deg, #4f8cff, #6f42ff); /* Blue -> Purple */
+        }
+
+        .pricing-card:nth-child(2) .pricing-btn {
+            background: linear-gradient(135deg, #ff4ec7, #ff8a4f); /* Pink -> Orange */
+        }
+
+        .pricing-card:nth-child(3) .pricing-btn {
+            background: linear-gradient(135deg, #28a745, #00c6ae); /* Green -> Teal */
+        }
+
+        .popular {
+            border: 2px solid #ff4ec7;
+        }
+
+        .popular-badge {
+            background: #ff4ec7;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            text-align: center;
+            margin: 50px auto;
+            max-width: 800px;
+        }
+
+        .testimonials-section h2 {
+            color: #222;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        .testimonial-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 18px 22px;
+            margin-bottom: 16px;
+            border: 1px solid #e8e8e8;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.05);
+        }
+
+        .testimonial-box p {
+            color: #555;
+            font-size: 16px;
+        }
+
+        .testimonial-box span {
+            display: block;
+            margin-top: 6px;
+            font-weight: bold;
+            color: #4f8cff;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            text-align: center;
+            margin: 50px auto;
+            max-width: 700px;
+        }
+
+        .faq-title {
+            color: #222;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        .faq-item {
+            margin-bottom: 14px;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: #f8f8ff;
+            border: 1px solid #e0e0ff;
+            padding: 14px;
+            font-size: 17px;
+            text-align: left;
+            color: #333;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .faq-question.active {
+            background: linear-gradient(135deg, #6f42ff, #ff4ec7);
+            color: white;
+            border-color: transparent;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            background: #fef5ff;
+            margin-top: 6px;
+            padding: 0 14px;
+            border-radius: 10px;
+            color: #555;
+            transition: max-height 0.35s ease;
+        }
+
+        /* Payment Section */
+        .payment-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .brand-container {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .brand-logo {
+            width: 85px;
+            filter: drop-shadow(0 0 8px rgba(111, 66, 255, 0.4));
+        }
+
+        .brand-title {
+            font-size: 26px;
+            font-weight: 800;
+            margin-top: 10px;
+            background: linear-gradient(135deg, #ff4ec7, #6f42ff);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .brand-tagline {
+            margin-top: -6px;
+            font-size: 14px;
+            color: #777;
+            letter-spacing: 0.5px;
+        }
+
+        .glass-card {
+            width: 430px;
+            padding: 38px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+            border: 1px solid #e0e0e0;
+        }
+
+        .glass-card h3 {
+            font-weight: 700;
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            color: #444;
+            font-weight: 600;
+        }
+
+        .form-control, .form-select {
+            background: #ffffff;
+            border: 1px solid #dedede;
+            color: #333;
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: inset 0 0 0 rgba(0,0,0,0);
+        }
+
+        .form-control::placeholder {
+            color: #999;
+        }
+
+        .btn-pay {
+            background: linear-gradient(135deg, #ff4ec7, #ff8a4f);
+            border-radius: 18px;
+            padding: 14px;
+            width: 100%;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 8px 25px rgba(255, 78, 199, 0.4);
+            transition: 0.3s ease-in-out;
+            border: none;
+        }
+
+        .btn-pay:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 78, 199, 0.7);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            padding: 35px 0;
+            background: #fafafa;
+            text-align: center;
+            border-top: 1px solid #e8e8e8;
+        }
+
+        .footer h4 {
+            color: #333;
+            font-weight: 700;
+        }
+
+        .footer p {
+            color: #666;
+            margin: 4px 0;
+        }
+
+        .social-icons a {
+            font-size: 22px;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:nth-child(1) { color: #1877f2; } /* Facebook */
+        .social-icons a:nth-child(2) { color: #e4405f; } /* Instagram */
+        .social-icons a:nth-child(3) { color: #0a66c2; } /* LinkedIn */
+        .social-icons a:nth-child(4) { color: #ff0000; } /* YouTube */
+
+        .social-icons a:hover {
+            transform: scale(1.15);
+            filter: brightness(1.1);
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .footer .copyright {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* Fade-in animation for sections */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* WhatsApp floating button */
+        .whatsapp-button {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #25D366;
+            color: white;
+            font-size: 30px;
+            padding: 14px 18px;
+            border-radius: 50%;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            z-index: 999;
+            transition: 0.3s;
+        }
+
+        .whatsapp-button:hover {
+            transform: scale(1.12);
+            box-shadow: 0 0 22px rgba(0,255,120,0.9);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-header {
+                flex-direction: column;
+                gap: 8px;
+                padding: 10px 20px;
+            }
+
+            .glass-card {
+                width: 100%;
+                max-width: 420px;
+            }
+
+            .pricing-card {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .nav-links a {
+                margin-left: 10px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll progress bar -->
+    <div class="scroll-progress"></div>
+
+    <!-- Background shapes -->
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+    <div class="shape s4"></div>
+
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <div class="brand-left">Thiru Academy</div>
+        <nav class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#courses">Courses</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#payment">Enroll</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <h1><span id="typed-text"></span><span id="cursor">|</span></h1>
+            <p>Learn From Scratch. Build Projects. Become Job-Ready.</p>
+            <button class="hero-btn" onclick="document.querySelector('#payment').scrollIntoView({behavior:'smooth'})">
+                Enroll Now
+            </button>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <h2>About Thiru Academy</h2>
+            <p>
+                We provide industry-focused IT training designed to help students and working professionals gain 
+                hands-on technical skills and secure better career opportunities.
+            </p>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="feature-box">
+                <i class="bi bi-laptop"></i>
+                <h4>Hands-on Training</h4>
+            </div>
+            <div class="feature-box">
+                <i class="bi bi-people"></i>
+                <h4>Live Mentorship</h4>
+            </div>
+            <div class="feature-box">
+                <i class="bi bi-briefcase"></i>
+                <h4>Job Guidance</h4>
+            </div>
+            <div class="feature-box">
+                <i class="bi bi-award"></i>
+                <h4>Certification</h4>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="courses" class="pricing-section">
+            <h2 class="pricing-title">Choose Your Course Plan</h2>
+
+            <div class="pricing-wrapper">
+
+                <div class="pricing-card" onclick="selectCourse('Java', 9999)">
+                    <h3>Java Full Stack</h3>
+                    <p class="price">₹9,999</p>
+                    <ul>
+                        <li>Core + Advanced Java</li>
+                        <li>Spring Boot & APIs</li>
+                        <li>Database + Projects</li>
+                    </ul>
+                    <button class="pricing-btn">Select</button>
+                </div>
+
+                <div class="pricing-card popular" onclick="selectCourse('Python', 8999)">
+                    <div class="popular-badge">Most Popular</div>
+                    <h3>Python Developer</h3>
+                    <p class="price">₹8,999</p>
+                    <ul>
+                        <li>Python + OOPs</li>
+                        <li>Django / Flask</li>
+                        <li>Real-World Projects</li>
+                    </ul>
+                    <button class="pricing-btn">Select</button>
+                </div>
+
+                <div class="pricing-card" onclick="selectCourse('DevOps', 11999)">
+                    <h3>DevOps Engineer</h3>
+                    <p class="price">₹11,999</p>
+                    <ul>
+                        <li>CI / CD Tools</li>
+                        <li>AWS + Docker + Kubernetes</li>
+                        <li>Cloud Deployment</li>
+                    </ul>
+                    <button class="pricing-btn">Select</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="reviews" class="testimonials-section">
+            <h2>What Our Students Say</h2>
+
+            <div class="testimonial-box">
+                <p>"The best training experience! I got placed within 3 months."</p>
+                <span>- Sanjay</span>
+            </div>
+
+            <div class="testimonial-box">
+                <p>"Practical projects helped me crack real interviews."</p>
+                <span>- Kavya</span>
+            </div>
+
+            <div class="testimonial-box">
+                <p>"Clear explanations and supportive mentorship!"</p>
+                <span>- Arjun</span>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section">
+            <h2 class="faq-title">Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <button class="faq-question">Do I need prior programming knowledge?</button>
+                <div class="faq-answer">
+                    <p>No, all courses start from beginner level and move to advanced concepts step-by-step.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Will I get real project experience?</button>
+                <div class="faq-answer">
+                    <p>Yes, every course includes hands-on projects that simulate real industry work.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Do you provide placement guidance?</button>
+                <div class="faq-answer">
+                    <p>Resume prep, mock interviews, job referrals, and career mentoring are included.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Is the certificate recognized?</button>
+                <div class="faq-answer">
+                    <p>Yes, our certification is accepted by hiring partners and HR evaluators.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payment Section -->
+        <section id="payment" class="payment-section">
+            <div class="brand-container">
+                <img src="https://cdn-icons-png.flaticon.com/512/906/906334.png" class="brand-logo">
+                <h2 class="brand-title">Thiru Academy</h2>
+                <p class="brand-tagline">Skill Up. Grow Fast. Succeed.</p>
+            </div>
+
+            <div class="glass-card">
+                <h3>Course Payment</h3>
+
+                <div class="mb-3">
+                    <label class="form-label">Your Name</label>
+                    <input type="text" id="name" class="form-control" placeholder="Enter your full name">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="Enter your email">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Phone Number</label>
+                    <input type="text" id="number" class="form-control" placeholder="Enter phone number">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Select Course</label>
+                    <select id="course" class="form-select">
+                        <option selected>- Select Course -</option>
+                        <option value="java">Java</option>
+                        <option value="python">Python</option>
+                        <option value="devops">DevOps</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Amount</label>
+                    <input type="number" id="amount" class="form-control" placeholder="Enter amount">
+                </div>
+
+                <button id="rzp-button1" class="btn-pay">Proceed To Pay</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h4>Contact Us</h4>
+            <p><strong>Email:</strong> support@thiruacademy.com</p>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            
+            <div class="social-icons">
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+                <a href="#"><i class="bi bi-youtube"></i></a>
+            </div>
+
+            <p class="copyright">© 2025 Thiru Academy. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919876543210" target="_blank" class="whatsapp-button">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- Razorpay Checkout Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script>
+        // ---- Navbar Effects ----
+        let lastScroll = 0;
+
+        window.addEventListener("scroll", function () {
+            const header = document.querySelector(".main-header");
+            const progress = document.querySelector(".scroll-progress");
+            const currentScroll = window.scrollY;
+
+            // Color + shrink
+            if (currentScroll > 50) {
+                header.classList.add("scrolled");
+            } else {
+                header.classList.remove("scrolled");
+            }
+
+            // Hide on scroll down / show on scroll up
+            if (currentScroll > lastScroll && currentScroll > 120) {
+                header.classList.add("hide");
+            } else {
+                header.classList.remove("hide");
+            }
+            lastScroll = currentScroll;
+
+            // Scroll progress bar update
+            const pageHeight = document.body.scrollHeight - window.innerHeight;
+            const progressPercent = pageHeight > 0 ? (currentScroll / pageHeight) * 100 : 0;
+            progress.style.width = progressPercent + "%";
+
+            // Active navigation highlight
+            document.querySelectorAll("section").forEach(section => {
+                const rect = section.getBoundingClientRect();
+                const id = section.getAttribute("id");
+
+                if (rect.top <= 150 && rect.bottom >= 150) {
+                    document.querySelectorAll(".nav-links a").forEach(link => {
+                        link.classList.remove("active");
+                        if (link.getAttribute("href") === `#${id}`) {
+                            link.classList.add("active");
+                        }
+                    });
+                }
+            });
+        });
+
+        // ---- Fade-in animation for sections + card ----
+        const fadeElements = document.querySelectorAll("section, .glass-card");
+
+        const fadeObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                }
+            });
+        }, { threshold: 0.2 });
+
+        fadeElements.forEach(el => {
+            el.classList.add("fade-in");
+            fadeObserver.observe(el);
+        });
+
+        // ---- Typing effect in hero ----
+        const heroWords = [
+            "Upgrade Your Career",
+            "Become Job-Ready",
+            "Learn Real Tech Skills",
+            "Build Projects That Matter"
+        ];
+
+        let wordIndex = 0;
+        let charIndex = 0;
+        const typedText = document.getElementById("typed-text");
+        const cursor = document.getElementById("cursor");
+
+        function typeText() {
+            if (charIndex < heroWords[wordIndex].length) {
+                typedText.textContent += heroWords[wordIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(typeText, 80);
+            } else {
+                setTimeout(eraseText, 1200);
+            }
+        }
+
+        function eraseText() {
+            if (charIndex > 0) {
+                typedText.textContent = heroWords[wordIndex].substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(eraseText, 60);
+            } else {
+                wordIndex = (wordIndex + 1) % heroWords.length;
+                setTimeout(typeText, 300);
+            }
+        }
+
+        setTimeout(typeText, 800);
+
+        // Cursor blink
+        setInterval(() => {
+            cursor.style.opacity = cursor.style.opacity === "0" ? "1" : "0";
+        }, 400);
+
+        // ---- FAQ Accordion ----
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const answer = button.nextElementSibling;
+                button.classList.toggle('active');
+
+                if (answer.style.maxHeight) {
+                    answer.style.maxHeight = null;
+                } else {
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                }
+            });
+        });
+
+        // ---- Auto select course & amount from pricing cards ----
+        function selectCourse(courseName, price) {
+            document.getElementById("course").value = courseName.toLowerCase();
+            document.getElementById("amount").value = price;
+            document.querySelector("#payment").scrollIntoView({ behavior: "smooth" });
+        }
+
+        // ---- Create order on backend ----
+        async function createOrder() {
+            const response = await fetch('http://localhost:8080/create-order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    phno: document.getElementById('number').value,
+                    course: document.getElementById('course').value,
+                    amount: document.getElementById('amount').value,
+                    currency: 'INR'
+                })
+            });
+
+            return await response.json();
+        }
+
+        // ---- Razorpay payment handler ----
+        document.getElementById('rzp-button1').onclick = async function (e) {
+            e.preventDefault();
+
+            // basic validation
+            if (!document.getElementById('name').value ||
+                !document.getElementById('email').value ||
+                !document.getElementById('number').value ||
+                !document.getElementById('amount').value ||
+                document.getElementById('course').value === "- Select Course -") {
+                alert("Please fill all fields before proceeding to pay.");
+                return;
+            }
+
+            const order = await createOrder();
+
+            var options = {
+                "key": "rzp_test_1seWSnNo70sYvP", // replace with your Razorpay key
+                "amount": order.amount,
+                "currency": "INR",
+                "name": "Thiru Academy",
+                "description": "Course Payment",
+                "order_id": order.razorpayOrderId,
+                "callback_url": "http://localhost:8080/handle-payment-callback",
+                "prefill": {
+                    "name": order.name,
+                    "email": order.email,
+                    "contact": order.phno
+                },
+                "theme": { "color": "#ff4ec7" }
+            };
+
+            var rzp1 = new Razorpay(options); 
+            rzp1.open(); 
+            e.preventDefault();
+        };
+    </script>
+
+</body>
+</html>
