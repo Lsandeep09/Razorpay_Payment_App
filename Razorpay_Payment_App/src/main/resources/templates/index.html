@@ -606,412 +606,311 @@
 </head>
 <body>
 
-    <!-- Scroll progress bar -->
-    <div class="scroll-progress"></div>
+<!-- Scroll progress bar -->
+<div class="scroll-progress"></div>
 
-    <!-- Background shapes -->
-    <div class="shape s1"></div>
-    <div class="shape s2"></div>
-    <div class="shape s3"></div>
-    <div class="shape s4"></div>
+<!-- Background shapes -->
+<div class="shape s1"></div>
+<div class="shape s2"></div>
+<div class="shape s3"></div>
+<div class="shape s4"></div>
 
-    <!-- Header Navigation -->
-    <header class="main-header">
-        <div class="brand-left">Thiru Academy</div>
-        <nav class="nav-links">
-            <a href="#hero">Home</a>
-            <a href="#about">About</a>
-            <a href="#courses">Courses</a>
-            <a href="#reviews">Reviews</a>
-            <a href="#payment">Enroll</a>
-        </nav>
-    </header>
+<!-- Header Navigation -->
+<header class="main-header">
+    <div class="brand-left">Thiru Academy</div>
+    <nav class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#payment">Enroll</a>
+    </nav>
+</header>
 
-    <main>
-        <!-- Hero Section -->
-        <section id="hero" class="hero-section">
-            <h1><span id="typed-text"></span><span id="cursor">|</span></h1>
-            <p>Learn From Scratch. Build Projects. Become Job-Ready.</p>
-            <button class="hero-btn" onclick="document.querySelector('#payment').scrollIntoView({behavior:'smooth'})">
-                Enroll Now
-            </button>
-        </section>
+<main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <h1><span id="typed-text"></span><span id="cursor">|</span></h1>
+        <p>Learn From Scratch. Build Projects. Become Job-Ready.</p>
+        <button class="hero-btn" onclick="document.querySelector('#payment').scrollIntoView({behavior:'smooth'})">
+            Enroll Now
+        </button>
+    </section>
 
-        <!-- About Section -->
-        <section id="about" class="about-section">
-            <h2>About Thiru Academy</h2>
-            <p>
-                We provide industry-focused IT training designed to help students and working professionals gain 
-                hands-on technical skills and secure better career opportunities.
-            </p>
-        </section>
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <h2>About Thiru Academy</h2>
+        <p>
+            We provide industry-focused IT training designed to help students and working professionals gain
+            hands-on technical skills and secure better career opportunities.
+        </p>
+    </section>
 
-        <!-- Features Section -->
-        <section class="features-section">
-            <div class="feature-box">
-                <i class="bi bi-laptop"></i>
-                <h4>Hands-on Training</h4>
-            </div>
-            <div class="feature-box">
-                <i class="bi bi-people"></i>
-                <h4>Live Mentorship</h4>
-            </div>
-            <div class="feature-box">
-                <i class="bi bi-briefcase"></i>
-                <h4>Job Guidance</h4>
-            </div>
-            <div class="feature-box">
-                <i class="bi bi-award"></i>
-                <h4>Certification</h4>
-            </div>
-        </section>
-
-        <!-- Pricing Section -->
-        <section id="courses" class="pricing-section">
-            <h2 class="pricing-title">Choose Your Course Plan</h2>
-
-            <div class="pricing-wrapper">
-
-                <div class="pricing-card" onclick="selectCourse('Java', 9999)">
-                    <h3>Java Full Stack</h3>
-                    <p class="price">₹9,999</p>
-                    <ul>
-                        <li>Core + Advanced Java</li>
-                        <li>Spring Boot & APIs</li>
-                        <li>Database + Projects</li>
-                    </ul>
-                    <button class="pricing-btn">Select</button>
-                </div>
-
-                <div class="pricing-card popular" onclick="selectCourse('Python', 8999)">
-                    <div class="popular-badge">Most Popular</div>
-                    <h3>Python Developer</h3>
-                    <p class="price">₹8,999</p>
-                    <ul>
-                        <li>Python + OOPs</li>
-                        <li>Django / Flask</li>
-                        <li>Real-World Projects</li>
-                    </ul>
-                    <button class="pricing-btn">Select</button>
-                </div>
-
-                <div class="pricing-card" onclick="selectCourse('DevOps', 11999)">
-                    <h3>DevOps Engineer</h3>
-                    <p class="price">₹11,999</p>
-                    <ul>
-                        <li>CI / CD Tools</li>
-                        <li>AWS + Docker + Kubernetes</li>
-                        <li>Cloud Deployment</li>
-                    </ul>
-                    <button class="pricing-btn">Select</button>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Testimonials Section -->
-        <section id="reviews" class="testimonials-section">
-            <h2>What Our Students Say</h2>
-
-            <div class="testimonial-box">
-                <p>"The best training experience! I got placed within 3 months."</p>
-                <span>- Sanjay</span>
-            </div>
-
-            <div class="testimonial-box">
-                <p>"Practical projects helped me crack real interviews."</p>
-                <span>- Kavya</span>
-            </div>
-
-            <div class="testimonial-box">
-                <p>"Clear explanations and supportive mentorship!"</p>
-                <span>- Arjun</span>
-            </div>
-        </section>
-
-        <!-- FAQ Section -->
-        <section id="faq" class="faq-section">
-            <h2 class="faq-title">Frequently Asked Questions</h2>
-
-            <div class="faq-item">
-                <button class="faq-question">Do I need prior programming knowledge?</button>
-                <div class="faq-answer">
-                    <p>No, all courses start from beginner level and move to advanced concepts step-by-step.</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">Will I get real project experience?</button>
-                <div class="faq-answer">
-                    <p>Yes, every course includes hands-on projects that simulate real industry work.</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">Do you provide placement guidance?</button>
-                <div class="faq-answer">
-                    <p>Resume prep, mock interviews, job referrals, and career mentoring are included.</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">Is the certificate recognized?</button>
-                <div class="faq-answer">
-                    <p>Yes, our certification is accepted by hiring partners and HR evaluators.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Payment Section -->
-        <section id="payment" class="payment-section">
-            <div class="brand-container">
-                <img src="https://cdn-icons-png.flaticon.com/512/906/906334.png" class="brand-logo">
-                <h2 class="brand-title">Thiru Academy</h2>
-                <p class="brand-tagline">Skill Up. Grow Fast. Succeed.</p>
-            </div>
-
-            <div class="glass-card">
-                <h3>Course Payment</h3>
-
-                <div class="mb-3">
-                    <label class="form-label">Your Name</label>
-                    <input type="text" id="name" class="form-control" placeholder="Enter your full name">
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Email Address</label>
-                    <input type="email" id="email" class="form-control" placeholder="Enter your email">
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Phone Number</label>
-                    <input type="text" id="number" class="form-control" placeholder="Enter phone number">
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Select Course</label>
-                    <select id="course" class="form-select">
-                        <option selected>- Select Course -</option>
-                        <option value="java">Java</option>
-                        <option value="python">Python</option>
-                        <option value="devops">DevOps</option>
-                    </select>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Amount</label>
-                    <input type="number" id="amount" class="form-control" placeholder="Enter amount">
-                </div>
-
-                <button id="rzp-button1" class="btn-pay">Proceed To Pay</button>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <h4>Contact Us</h4>
-            <p><strong>Email:</strong> support@thiruacademy.com</p>
-            <p><strong>Phone:</strong> +91 98765 43210</p>
-            
-            <div class="social-icons">
-                <a href="#"><i class="bi bi-facebook"></i></a>
-                <a href="#"><i class="bi bi-instagram"></i></a>
-                <a href="#"><i class="bi bi-linkedin"></i></a>
-                <a href="#"><i class="bi bi-youtube"></i></a>
-            </div>
-
-            <p class="copyright">© 2025 Thiru Academy. All Rights Reserved.</p>
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="feature-box">
+            <i class="bi bi-laptop"></i>
+            <h4>Hands-on Training</h4>
         </div>
-    </footer>
+        <div class="feature-box">
+            <i class="bi bi-people"></i>
+            <h4>Live Mentorship</h4>
+        </div>
+        <div class="feature-box">
+            <i class="bi bi-briefcase"></i>
+            <h4>Job Guidance</h4>
+        </div>
+        <div class="feature-box">
+            <i class="bi bi-award"></i>
+            <h4>Certification</h4>
+        </div>
+    </section>
 
-    <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/919876543210" target="_blank" class="whatsapp-button">
-        <i class="bi bi-whatsapp"></i>
-    </a>
+    <!-- Pricing Section -->
+    <section id="courses" class="pricing-section">
+        <h2 class="pricing-title">Choose Your Course Plan</h2>
 
-    <!-- Razorpay Checkout Script -->
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+        <div class="pricing-wrapper">
 
-    <script>
-        // ---- Navbar Effects ----
-        let lastScroll = 0;
+            <div class="pricing-card" onclick="selectCourse('Java', 9999)">
+                <h3>Java Full Stack</h3>
+                <p class="price">₹9,999</p>
+                <ul>
+                    <li>Core + Advanced Java</li>
+                    <li>Spring Boot & APIs</li>
+                    <li>Database + Projects</li>
+                </ul>
+                <button class="pricing-btn">Select</button>
+            </div>
 
-        window.addEventListener("scroll", function () {
-            const header = document.querySelector(".main-header");
-            const progress = document.querySelector(".scroll-progress");
-            const currentScroll = window.scrollY;
+            <div class="pricing-card popular" onclick="selectCourse('Python', 8999)">
+                <div class="popular-badge">Most Popular</div>
+                <h3>Python Developer</h3>
+                <p class="price">₹8,999</p>
+                <ul>
+                    <li>Python + OOPs</li>
+                    <li>Django / Flask</li>
+                    <li>Real-World Projects</li>
+                </ul>
+                <button class="pricing-btn">Select</button>
+            </div>
 
-            // Color + shrink
-            if (currentScroll > 50) {
-                header.classList.add("scrolled");
-            } else {
-                header.classList.remove("scrolled");
-            }
+            <div class="pricing-card" onclick="selectCourse('DevOps', 11999)">
+                <h3>DevOps Engineer</h3>
+                <p class="price">₹11,999</p>
+                <ul>
+                    <li>CI / CD Tools</li>
+                    <li>AWS + Docker + Kubernetes</li>
+                    <li>Cloud Deployment</li>
+                </ul>
+                <button class="pricing-btn">Select</button>
+            </div>
 
-            // Hide on scroll down / show on scroll up
-            if (currentScroll > lastScroll && currentScroll > 120) {
-                header.classList.add("hide");
-            } else {
-                header.classList.remove("hide");
-            }
-            lastScroll = currentScroll;
+        </div>
+    </section>
 
-            // Scroll progress bar update
-            const pageHeight = document.body.scrollHeight - window.innerHeight;
-            const progressPercent = pageHeight > 0 ? (currentScroll / pageHeight) * 100 : 0;
-            progress.style.width = progressPercent + "%";
+    <!-- Testimonials Section -->
+    <section id="reviews" class="testimonials-section">
+        <h2>What Our Students Say</h2>
 
-            // Active navigation highlight
-            document.querySelectorAll("section").forEach(section => {
-                const rect = section.getBoundingClientRect();
-                const id = section.getAttribute("id");
+        <div class="testimonial-box">
+            <p>"The best training experience! I got placed within 3 months."</p>
+            <span>- Sanjay</span>
+        </div>
 
-                if (rect.top <= 150 && rect.bottom >= 150) {
-                    document.querySelectorAll(".nav-links a").forEach(link => {
-                        link.classList.remove("active");
-                        if (link.getAttribute("href") === `#${id}`) {
-                            link.classList.add("active");
-                        }
-                    });
-                }
-            });
-        });
+        <div class="testimonial-box">
+            <p>"Practical projects helped me crack real interviews."</p>
+            <span>- Kavya</span>
+        </div>
 
-        // ---- Fade-in animation for sections + card ----
-        const fadeElements = document.querySelectorAll("section, .glass-card");
+        <div class="testimonial-box">
+            <p>"Clear explanations and supportive mentorship!"</p>
+            <span>- Arjun</span>
+        </div>
+    </section>
 
-        const fadeObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                }
-            });
-        }, { threshold: 0.2 });
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+        <h2 class="faq-title">Frequently Asked Questions</h2>
 
-        fadeElements.forEach(el => {
-            el.classList.add("fade-in");
-            fadeObserver.observe(el);
-        });
+        <div class="faq-item">
+            <button class="faq-question">Do I need prior programming knowledge?</button>
+            <div class="faq-answer">
+                <p>No, all courses start from beginner level and move to advanced concepts step-by-step.</p>
+            </div>
+        </div>
 
-        // ---- Typing effect in hero ----
-        const heroWords = [
-            "Upgrade Your Career",
-            "Become Job-Ready",
-            "Learn Real Tech Skills",
-            "Build Projects That Matter"
-        ];
+        <div class="faq-item">
+            <button class="faq-question">Will I get real project experience?</button>
+            <div class="faq-answer">
+                <p>Yes, every course includes hands-on projects that simulate real industry work.</p>
+            </div>
+        </div>
 
-        let wordIndex = 0;
-        let charIndex = 0;
-        const typedText = document.getElementById("typed-text");
-        const cursor = document.getElementById("cursor");
+        <div class="faq-item">
+            <button class="faq-question">Do you provide placement guidance?</button>
+            <div class="faq-answer">
+                <p>Resume prep, mock interviews, job referrals, and career mentoring are included.</p>
+            </div>
+        </div>
 
-        function typeText() {
-            if (charIndex < heroWords[wordIndex].length) {
-                typedText.textContent += heroWords[wordIndex].charAt(charIndex);
-                charIndex++;
-                setTimeout(typeText, 80);
-            } else {
-                setTimeout(eraseText, 1200);
-            }
-        }
+        <div class="faq-item">
+            <button class="faq-question">Is the certificate recognized?</button>
+            <div class="faq-answer">
+                <p>Yes, our certification is accepted by hiring partners and HR evaluators.</p>
+            </div>
+        </div>
+    </section>
 
-        function eraseText() {
-            if (charIndex > 0) {
-                typedText.textContent = heroWords[wordIndex].substring(0, charIndex - 1);
-                charIndex--;
-                setTimeout(eraseText, 60);
-            } else {
-                wordIndex = (wordIndex + 1) % heroWords.length;
-                setTimeout(typeText, 300);
-            }
-        }
+    <!-- Payment Section -->
+    <section id="payment" class="payment-section">
+        <div class="brand-container">
+            <img src="https://cdn-icons-png.flaticon.com/512/906/906334.png" class="brand-logo">
+            <h2 class="brand-title">Thiru Academy</h2>
+            <p class="brand-tagline">Skill Up. Grow Fast. Succeed.</p>
+        </div>
 
-        setTimeout(typeText, 800);
+        <div class="glass-card">
+            <h3>Course Payment</h3>
 
-        // Cursor blink
-        setInterval(() => {
-            cursor.style.opacity = cursor.style.opacity === "0" ? "1" : "0";
-        }, 400);
+            <div class="mb-3">
+                <label class="form-label">Your Name</label>
+                <input type="text" id="name" class="form-control" placeholder="Enter your full name">
+            </div>
 
-        // ---- FAQ Accordion ----
-        document.querySelectorAll('.faq-question').forEach(button => {
-            button.addEventListener('click', () => {
-                const answer = button.nextElementSibling;
-                button.classList.toggle('active');
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="email" class="form-control" placeholder="Enter your email">
+            </div>
 
-                if (answer.style.maxHeight) {
-                    answer.style.maxHeight = null;
-                } else {
-                    answer.style.maxHeight = answer.scrollHeight + "px";
-                }
-            });
-        });
+            <div class="mb-3">
+                <label class="form-label">Phone Number</label>
+                <input type="text" id="number" class="form-control" placeholder="Enter phone number">
+            </div>
 
-        // ---- Auto select course & amount from pricing cards ----
-        function selectCourse(courseName, price) {
-            document.getElementById("course").value = courseName.toLowerCase();
-            document.getElementById("amount").value = price;
-            document.querySelector("#payment").scrollIntoView({ behavior: "smooth" });
-        }
+            <div class="mb-3">
+                <label class="form-label">Select Course</label>
+                <select id="course" class="form-select">
+                    <option selected>- Select Course -</option>
+                    <option value="java">Java</option>
+                    <option value="python">Python</option>
+                    <option value="devops">DevOps</option>
+                </select>
+            </div>
 
-        // ---- Create order on backend ----
-        async function createOrder() {
-            const response = await fetch('http://localhost:8080/create-order', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    name: document.getElementById('name').value,
-                    email: document.getElementById('email').value,
-                    phno: document.getElementById('number').value,
-                    course: document.getElementById('course').value,
-                    amount: document.getElementById('amount').value,
-                    currency: 'INR'
-                })
-            });
+            <div class="mb-3">
+                <label class="form-label">Amount</label>
+                <input type="number" id="amount" class="form-control" placeholder="Enter amount">
+            </div>
 
-            return await response.json();
-        }
+            <button id="rzp-button1" class="btn-pay">Proceed To Pay</button>
+        </div>
+    </section>
+</main>
 
-        // ---- Razorpay payment handler ----
-        document.getElementById('rzp-button1').onclick = async function (e) {
-            e.preventDefault();
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <h4>Contact Us</h4>
+        <p><strong>Email:</strong> support@thiruacademy.com</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
 
-            // basic validation
-            if (!document.getElementById('name').value ||
-                !document.getElementById('email').value ||
-                !document.getElementById('number').value ||
-                !document.getElementById('amount').value ||
-                document.getElementById('course').value === "- Select Course -") {
-                alert("Please fill all fields before proceeding to pay.");
-                return;
-            }
+        <div class="social-icons">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
 
-            const order = await createOrder();
+        <p class="copyright">© 2025 Thiru Academy. All Rights Reserved.</p>
+    </div>
+</footer>
 
-            var options = {
-                "key": "rzp_test_1seWSnNo70sYvP", // replace with your Razorpay key
-                "amount": order.amount,
-                "currency": "INR",
-                "name": "Thiru Academy",
-                "description": "Course Payment",
-                "order_id": order.razorpayOrderId,
-                "callback_url": "http://localhost:8080/handle-payment-callback",
-                "prefill": {
-                    "name": order.name,
-                    "email": order.email,
-                    "contact": order.phno
-                },
-                "theme": { "color": "#ff4ec7" }
-            };
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/919876543210" target="_blank" class="whatsapp-button">
+    <i class="bi bi-whatsapp"></i>
+</a>
 
-            var rzp1 = new Razorpay(options); 
-            rzp1.open(); 
-            e.preventDefault();
-        };
+<!-- Razorpay Checkout Script -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    async function createOrder() {
+    const response = await fetch("http://localhost:8080/create-order", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    phno: document.getElementById("number").value,
+    course: document.getElementById("course").value,
+    amount: document.getElementById("amount").value
+    })
+    });
+    return response.json();
+    }
+
+    /* ===============================
+    RAZORPAY PAYMENT (FIXED)
+    =============================== */
+    document.getElementById("rzp-button1").onclick = async function (e) {
+    e.preventDefault();
+
+    if (!name.value || !email.value || !number.value || !amount.value || course.value === "- Select Course -") {
+    alert("Please fill all fields");
+    return;
+    }
+
+    const order = await createOrder();
+
+    var options = {
+    "key": "rzp_test_1seWSnNo70sYvP",
+    "amount": order.amount * 100,
+    "currency": "INR",
+    "name": "Thiru Academy",
+    "description": "Course Payment",
+    "order_id": order.razorpayOrderId,
+
+    /* ✅ THIS IS THE FIX */
+    "handler": async function (response) {
+    try {
+    const verify = await fetch("http://localhost:8080/payment/success", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+    razorpay_order_id: response.razorpay_order_id,
+    razorpay_payment_id: response.razorpay_payment_id,
+    razorpay_signature: response.razorpay_signature
+    })
+    });
+
+    if (verify.ok) {
+    alert("🎉 Payment Successful!");
+    } else {
+    alert("❌ Payment verification failed");
+    }
+
+    } catch (err) {
+    alert("❌ Server error");
+    }
+    },
+
+    "prefill": {
+    "name": order.name,
+    "email": order.email,
+    "contact": order.phno
+    },
+    "theme": { "color": "#ff4ec7" }
+    };
+
+    var rzp1 = new Razorpay(options);
+
+    rzp1.on("payment.failed", function () {
+    alert("❌ Payment Failed");
+    });
+
+    rzp1.open();
+    };
     </script>
 
-</body>
-</html>
+    </body>
+    </html>

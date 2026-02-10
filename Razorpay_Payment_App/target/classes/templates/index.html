@@ -641,7 +641,7 @@
         <section id="about" class="about-section">
             <h2>About Thiru Academy</h2>
             <p>
-                We provide industry-focused IT training designed to help students and working professionals gain 
+                We provide industry-focused IT training designed to help students and working professionals gain
                 hands-on technical skills and secure better career opportunities.
             </p>
         </section>
@@ -814,7 +814,7 @@
             <h4>Contact Us</h4>
             <p><strong>Email:</strong> support@thiruacademy.com</p>
             <p><strong>Phone:</strong> +91 98765 43210</p>
-            
+
             <div class="social-icons">
                 <a href="#"><i class="bi bi-facebook"></i></a>
                 <a href="#"><i class="bi bi-instagram"></i></a>
@@ -834,183 +834,82 @@
     <!-- Razorpay Checkout Script -->
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
-    <script>
-        // ---- Navbar Effects ----
-        let lastScroll = 0;
+    async function createOrder() {
+    const response = await fetch("http://localhost:8080/create-order", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    phno: document.getElementById("number").value,
+    course: document.getElementById("course").value,
+    amount: document.getElementById("amount").value
+    })
+    });
+    return response.json();
+    }
 
-        window.addEventListener("scroll", function () {
-            const header = document.querySelector(".main-header");
-            const progress = document.querySelector(".scroll-progress");
-            const currentScroll = window.scrollY;
+    /* ===============================
+    RAZORPAY PAYMENT (FIXED)
+    =============================== */
+    document.getElementById("rzp-button1").onclick = async function (e) {
+    e.preventDefault();
 
-            // Color + shrink
-            if (currentScroll > 50) {
-                header.classList.add("scrolled");
-            } else {
-                header.classList.remove("scrolled");
-            }
+    if (!name.value || !email.value || !number.value || !amount.value || course.value === "- Select Course -") {
+    alert("Please fill all fields");
+    return;
+    }
 
-            // Hide on scroll down / show on scroll up
-            if (currentScroll > lastScroll && currentScroll > 120) {
-                header.classList.add("hide");
-            } else {
-                header.classList.remove("hide");
-            }
-            lastScroll = currentScroll;
+    const order = await createOrder();
 
-            // Scroll progress bar update
-            const pageHeight = document.body.scrollHeight - window.innerHeight;
-            const progressPercent = pageHeight > 0 ? (currentScroll / pageHeight) * 100 : 0;
-            progress.style.width = progressPercent + "%";
+    var options = {
+    "key": "rzp_test_1seWSnNo70sYvP",
+    "amount": order.amount * 100,
+    "currency": "INR",
+    "name": "Thiru Academy",
+    "description": "Course Payment",
+    "order_id": order.razorpayOrderId,
 
-            // Active navigation highlight
-            document.querySelectorAll("section").forEach(section => {
-                const rect = section.getBoundingClientRect();
-                const id = section.getAttribute("id");
+    /* ✅ THIS IS THE FIX */
+    "handler": async function (response) {
+    try {
+    const verify = await fetch("http://localhost:8080/payment/success", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+    razorpay_order_id: response.razorpay_order_id,
+    razorpay_payment_id: response.razorpay_payment_id,
+    razorpay_signature: response.razorpay_signature
+    })
+    });
 
-                if (rect.top <= 150 && rect.bottom >= 150) {
-                    document.querySelectorAll(".nav-links a").forEach(link => {
-                        link.classList.remove("active");
-                        if (link.getAttribute("href") === `#${id}`) {
-                            link.classList.add("active");
-                        }
-                    });
-                }
-            });
-        });
+    if (verify.ok) {
+    alert("🎉 Payment Successful!");
+    } else {
+    alert("❌ Payment verification failed");
+    }
 
-        // ---- Fade-in animation for sections + card ----
-        const fadeElements = document.querySelectorAll("section, .glass-card");
+    } catch (err) {
+    alert("❌ Server error");
+    }
+    },
 
-        const fadeObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                }
-            });
-        }, { threshold: 0.2 });
+    "prefill": {
+    "name": order.name,
+    "email": order.email,
+    "contact": order.phno
+    },
+    "theme": { "color": "#ff4ec7" }
+    };
 
-        fadeElements.forEach(el => {
-            el.classList.add("fade-in");
-            fadeObserver.observe(el);
-        });
+    var rzp1 = new Razorpay(options);
 
-        // ---- Typing effect in hero ----
-        const heroWords = [
-            "Upgrade Your Career",
-            "Become Job-Ready",
-            "Learn Real Tech Skills",
-            "Build Projects That Matter"
-        ];
+    rzp1.on("payment.failed", function () {
+    alert("❌ Payment Failed");
+    });
 
-        let wordIndex = 0;
-        let charIndex = 0;
-        const typedText = document.getElementById("typed-text");
-        const cursor = document.getElementById("cursor");
-
-        function typeText() {
-            if (charIndex < heroWords[wordIndex].length) {
-                typedText.textContent += heroWords[wordIndex].charAt(charIndex);
-                charIndex++;
-                setTimeout(typeText, 80);
-            } else {
-                setTimeout(eraseText, 1200);
-            }
-        }
-
-        function eraseText() {
-            if (charIndex > 0) {
-                typedText.textContent = heroWords[wordIndex].substring(0, charIndex - 1);
-                charIndex--;
-                setTimeout(eraseText, 60);
-            } else {
-                wordIndex = (wordIndex + 1) % heroWords.length;
-                setTimeout(typeText, 300);
-            }
-        }
-
-        setTimeout(typeText, 800);
-
-        // Cursor blink
-        setInterval(() => {
-            cursor.style.opacity = cursor.style.opacity === "0" ? "1" : "0";
-        }, 400);
-
-        // ---- FAQ Accordion ----
-        document.querySelectorAll('.faq-question').forEach(button => {
-            button.addEventListener('click', () => {
-                const answer = button.nextElementSibling;
-                button.classList.toggle('active');
-
-                if (answer.style.maxHeight) {
-                    answer.style.maxHeight = null;
-                } else {
-                    answer.style.maxHeight = answer.scrollHeight + "px";
-                }
-            });
-        });
-
-        // ---- Auto select course & amount from pricing cards ----
-        function selectCourse(courseName, price) {
-            document.getElementById("course").value = courseName.toLowerCase();
-            document.getElementById("amount").value = price;
-            document.querySelector("#payment").scrollIntoView({ behavior: "smooth" });
-        }
-
-        // ---- Create order on backend ----
-        async function createOrder() {
-            const response = await fetch('http://localhost:8080/create-order', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    name: document.getElementById('name').value,
-                    email: document.getElementById('email').value,
-                    phno: document.getElementById('number').value,
-                    course: document.getElementById('course').value,
-                    amount: document.getElementById('amount').value,
-                    currency: 'INR'
-                })
-            });
-
-            return await response.json();
-        }
-
-        // ---- Razorpay payment handler ----
-        document.getElementById('rzp-button1').onclick = async function (e) {
-            e.preventDefault();
-
-            // basic validation
-            if (!document.getElementById('name').value ||
-                !document.getElementById('email').value ||
-                !document.getElementById('number').value ||
-                !document.getElementById('amount').value ||
-                document.getElementById('course').value === "- Select Course -") {
-                alert("Please fill all fields before proceeding to pay.");
-                return;
-            }
-
-            const order = await createOrder();
-
-            var options = {
-                "key": "rzp_test_1seWSnNo70sYvP", // replace with your Razorpay key
-                "amount": order.amount,
-                "currency": "INR",
-                "name": "Thiru Academy",
-                "description": "Course Payment",
-                "order_id": order.razorpayOrderId,
-                "callback_url": "http://localhost:8080/handle-payment-callback",
-                "prefill": {
-                    "name": order.name,
-                    "email": order.email,
-                    "contact": order.phno
-                },
-                "theme": { "color": "#ff4ec7" }
-            };
-
-            var rzp1 = new Razorpay(options); 
-            rzp1.open(); 
-            e.preventDefault();
-        };
+    rzp1.open();
+    };
     </script>
 
 </body>
